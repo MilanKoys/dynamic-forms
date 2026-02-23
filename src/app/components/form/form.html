@@ -1,0 +1,30 @@
+@if (form; as form) {
+  @if (formField(); as formField) {
+    @if (!formField.dependency || resolveDependencyQuery(formField.dependency, form)) {
+      <form [formGroup]="form" class="my-1.5">
+        @switch (formField.type) {
+          @case (fieldDataType.Date) {
+            @switch (formField.subType) {
+              @case (dateSubTypes.Full) {
+                <p-floatlabel variant="on">
+                  <p-datepicker [formControlName]="formField.key" [fluid]="true" appendTo="body" />
+                  <label>{{ formField.label }}</label>
+                </p-floatlabel>
+              }
+            }
+          }
+          @case (fieldDataType.Input) {
+            @switch (formField.subType) {
+              @case (inputSubTypes.Text) {
+                <p-floatlabel variant="on">
+                  <input type="text" pInputText [formControlName]="formField.key" [fluid]="true" />
+                  <label>{{ formField.label }}</label>
+                </p-floatlabel>
+              }
+            }
+          }
+        }
+      </form>
+    }
+  }
+}

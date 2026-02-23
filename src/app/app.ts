@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, Signal } from '@angular/core';
+
+import { Form, Stepper } from '@components';
+import { FormFieldData, GroupFormField, Nullable } from '@contracts';
+import { DynamicForm } from '@services';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Stepper, Form],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('dynamic-forms');
+  private readonly _dynamicFormService: DynamicForm = inject(DynamicForm);
+
+  protected readonly currentStepFormField: Signal<Nullable<GroupFormField & FormFieldData>> =
+    this._dynamicFormService.currentStepFormField;
+
+  constructor() {
+    this._dynamicFormService.loadDefinition('telework');
+  }
 }
